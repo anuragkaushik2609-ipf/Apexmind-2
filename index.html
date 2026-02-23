@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ApexMind Pro | Business Suite</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+    <div id="splash-screen" class="screen">
+        <img src="https://i.postimg.cc/ZKHkQxDL/file-000000001d487209a3dd17ec3eebeaaf.png" class="splash-logo">
+    </div>
+
+    <main id="app-container" class="hidden">
+        <img src="https://i.postimg.cc/ZKHkQxDL/file-000000001d487209a3dd17ec3eebeaaf.png" class="watermark">
+
+        <section id="dashboard" class="app-section active">
+            <div class="hero-content">
+                <div class="avatar-circle">
+                    <img id="dash-photo" src="https://via.placeholder.com/150">
+                </div>
+                <h1 id="home-name">Madhav Pandey</h1>
+                <p id="home-shop">Owner of Radhika General Store</p>
+            </div>
+        </section>
+
+        <section id="calculator" class="app-section hidden">
+            <div class="tab-box">
+                <button onclick="switchTab('calc-ui', 'calc-hist', this)" class="t-btn active">Calculator</button>
+                <button onclick="switchTab('calc-hist', 'calc-ui', this)" class="t-btn">History</button>
+            </div>
+            <div id="calc-ui">
+                <div class="input-row">
+                    <input type="number" id="calc-input" placeholder="₹ Enter Amount">
+                    <button onclick="addToCalc()" class="add-btn"><i class="fas fa-plus"></i></button>
+                </div>
+                <div id="calc-temp-list" class="list-container"></div>
+                <div class="glass-card total-box">
+                    <h3>Total: ₹<span id="grand-total">0</span></h3>
+                    <button class="black-btn" onclick="openSaveModal()">SAVE RECORD</button>
+                </div>
+            </div>
+            <div id="calc-hist" class="hidden">
+                <div id="history-container"></div>
+            </div>
+        </section>
+
+        <section id="notes" class="app-section hidden">
+            <div class="tab-box">
+                <button onclick="switchTab('note-ui', 'prod-ui', this)" class="t-btn active">Notes</button>
+                <button onclick="switchTab('prod-ui', 'note-ui', this)" class="t-btn">Product List</button>
+            </div>
+            <div id="note-ui">
+                <div class="glass-card">
+                    <input type="text" id="note-title" placeholder="Title">
+                    <textarea id="note-body" placeholder="Note details..."></textarea>
+                    <button class="black-btn" onclick="saveNote()">SAVE NOTE</button>
+                </div>
+                <div id="notes-display"></div>
+            </div>
+            <div id="prod-ui" class="hidden">
+                <div class="glass-card">
+                    <input type="text" id="p-name" placeholder="Product Name">
+                    <div class="input-row">
+                        <input type="number" id="p-qty" placeholder="Qty">
+                        <input type="number" id="p-price" placeholder="Price">
+                        <button onclick="addItemToTable()" class="add-btn"><i class="fas fa-cart-plus"></i></button>
+                    </div>
+                    <div class="table-ui">
+                        <div class="t-head"><span>Item</span><span>Qty</span><span>Total</span></div>
+                        <div id="table-body"></div>
+                    </div>
+                    <p class="t-foot">Grand Total: ₹<span id="p-grand-total">0</span></p>
+                    <button class="black-btn" onclick="saveProductList()">SAVE & PDF</button>
+                </div>
+                <div id="saved-lists-display"></div>
+            </div>
+        </section>
+
+        <section id="sales" class="app-section hidden">
+            <div class="sales-grid">
+                <div class="glass-card"><span>Paid</span><h2 id="stat-paid">0</h2></div>
+                <div class="glass-card"><span>Udhar</span><h2 id="stat-udhar">0</h2></div>
+            </div>
+            <div class="glass-card">
+                <h3>Target Tracking</h3>
+                <input type="number" id="t-daily" placeholder="Daily Target" oninput="calcTarget()">
+                <input type="number" id="t-monthly" placeholder="Monthly Target" oninput="calcTarget()">
+                <div class="res-box">
+                    <p>Daily Left: ₹<span id="d-rem">0</span></p>
+                    <p>Monthly Left: ₹<span id="m-rem">0</span></p>
+                </div>
+            </div>
+            <h3>Sales Records</h3>
+            <div id="sales-history-display"></div>
+        </section>
+
+        <section id="about" class="app-section hidden">
+            <div class="glass-card text-center" style="text-align: center;">
+                <div class="logo-box">
+                    <img src="https://i.postimg.cc/ZKHkQxDL/file-000000001d487209a3dd17ec3eebeaaf.png" style="width: 50px;">
+                </div>
+                <h2>ApexMind</h2>
+                <p>Version 2.0 | High Performance Business Tool</p>
+            </div>
+            <div class="glass-card">
+                <h4>Developer</h4>
+                <strong>Anurag Kaushik</strong>
+                <p>Co-Founder & CEO, ApexMind</p>
+                <div class="contact-box">
+                    <p>📞 9279239705</p>
+                    <p>📧 anuragkaushik2609@gmail.com</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="app-section hidden">
+            <div class="profile-main">
+                <div class="profile-pic-box">
+                    <img id="profile-img" src="https://via.placeholder.com/150">
+                    <button class="cam-btn" onclick="document.getElementById('img-up').click()"><i class="fas fa-camera"></i></button>
+                    <input type="file" id="img-up" hidden onchange="handleImg(this)">
+                </div>
+
+                <div id="p-view" class="glass-card">
+                    <h3 id="v-name">Owner Name</h3>
+                    <p id="v-shop">Business Name</p>
+                    <hr>
+                    <p id="v-email">📧 Not Set</p>
+                    <p id="v-mobile">📞 Not Set</p>
+                    <p id="v-gst">💎 GST: Not Set</p>
+                    <p id="v-address">📍 Not Set</p>
+                    <button class="black-btn" style="margin-top:15px" onclick="toggleEdit(true)">EDIT PROFILE</button>
+                </div>
+
+                <div id="p-edit" class="glass-card hidden">
+                    <input type="text" id="ed-name" placeholder="Owner Name">
+                    <input type="text" id="ed-shop" placeholder="Business Name">
+                    <input type="email" id="ed-email" placeholder="Email">
+                    <input type="text" id="ed-mobile" placeholder="Mobile">
+                    <input type="text" id="ed-gst" placeholder="GST Number">
+                    <textarea id="ed-address" placeholder="Address"></textarea>
+                    <button class="black-btn" onclick="saveProfile()">SAVE</button>
+                    <button class="outline-btn" onclick="toggleEdit(false)">CANCEL</button>
+                </div>
+                <button class="danger-btn" onclick="clearAll()">WIPE ALL DATA</button>
+            </div>
+        </section>
+
+        <nav class="bottom-nav">
+            <button onclick="showSec('calculator')"><i class="fas fa-calculator"></i></button>
+            <button onclick="showSec('notes')"><i class="fas fa-tasks"></i></button>
+            <button onclick="showSec('dashboard')" class="mid"><i class="fas fa-home"></i></button>
+            <button onclick="showSec('sales')"><i class="fas fa-chart-line"></i></button>
+            <button onclick="showSec('profile')"><i class="fas fa-user-cog"></i></button>
+            <button onclick="showSec('about')"><i class="fas fa-info-circle"></i></button>
+        </nav>
+    </main>
+
+    <div id="save-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <h4>Record Details</h4>
+            <input type="text" id="c-name" placeholder="Customer Name">
+            <select id="p-status"><option value="Paid">Paid</option><option value="Udhar">Udhar</option></select>
+            <button onclick="confirmSave()" class="black-btn">CONFIRM</button>
+            <button onclick="closeModal()" class="outline-btn">CANCEL</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('PWA Service Worker Registered!', reg))
+          .catch(err => console.log('Service Worker Error', err));
+      });
+    }
+    </script>
+</body>
+</html>
